@@ -60,7 +60,62 @@ nav button svg{display:block;margin:0 auto 2px}nav button.on{color:var(--onA)}
 .ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--onA);background:var(--fill);box-shadow:inset 0 .5px 0 #fff8}
 .chev{display:flex;color:var(--mut);transition:transform .3s}.fold[open]:not(.closing) .chev{transform:rotate(180deg)}
 .fold .body{padding:0 14px 14px}
+.how{margin:6px 0 10px;padding-left:20px}.how li{margin-bottom:6px}code{background:var(--in);padding:1px 6px;border-radius:6px;font-size:13px}
 svg.chart{width:100%;height:auto;overflow:visible}
+/* ===== стили сайта («Объём» — базовый) ===== */
+/* Минимал: крупные скругления, без теней и объёма */
+[data-style=minimal] .card{border:0;border-radius:34px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--card1) 78%,transparent);padding:20px}
+[data-style=minimal] .fold{padding:0;border-radius:28px}
+[data-style=minimal] button,[data-style=minimal] input,[data-style=minimal] select,[data-style=minimal] textarea{border-radius:999px;box-shadow:none}
+[data-style=minimal] textarea{border-radius:22px}[data-style=minimal] input,[data-style=minimal] select,[data-style=minimal] textarea{border-color:transparent}
+[data-style=minimal] button:not(.main):not(.on):not(.sw):not(.done){background:color-mix(in srgb,var(--txt) 8%,transparent)}
+[data-style=minimal] .ico{background:none;box-shadow:none;color:var(--a)}
+[data-style=minimal] .bar{height:8px;box-shadow:none;background:color-mix(in srgb,var(--txt) 9%,transparent)}[data-style=minimal] .bar i,[data-style=minimal] .ring div{box-shadow:none}[data-style=minimal] .ring{box-shadow:none}
+[data-style=minimal] nav{border:0;box-shadow:none;background:color-mix(in srgb,var(--card1) 80%,transparent)}
+[data-style=minimal] nav button{background:none!important}[data-style=minimal] #pill{border-radius:999px;box-shadow:none}
+/* Неон: тёмное стекло, светящийся контур */
+[data-style=neon] .card{background:color-mix(in srgb,var(--card2) 35%,transparent);border:1px solid color-mix(in srgb,var(--a) 70%,transparent);border-radius:18px;box-shadow:0 0 16px -4px var(--a),inset 0 0 18px -12px var(--a)}
+[data-style=neon] button:not(.main):not(.sw):not(.chip.on):not(.done){background:transparent;box-shadow:none;border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:12px}
+[data-style=neon] nav button{border:0!important}
+[data-style=neon] button.main,[data-style=neon] .chip.on{box-shadow:0 0 18px -3px var(--a)}
+[data-style=neon] input,[data-style=neon] select,[data-style=neon] textarea{background:transparent;border-color:color-mix(in srgb,var(--a2) 40%,transparent);border-radius:12px;box-shadow:none}
+[data-style=neon] .ico{background:none;border:1px solid var(--a);color:var(--a);box-shadow:0 0 10px -2px var(--a)}
+[data-style=neon] .bar i{box-shadow:0 0 10px var(--a)}[data-style=neon] h1{text-shadow:0 0 14px var(--a)}
+[data-style=neon] nav{border:1px solid var(--a);box-shadow:0 0 18px -4px var(--a)}[data-style=neon] #deco{filter:drop-shadow(0 0 6px var(--a))}
+/* Брутал: прямые углы, толстые рамки, жёсткие тени */
+[data-style=brutal] .card{background:var(--card2);backdrop-filter:none;-webkit-backdrop-filter:none;border:2px solid var(--txt);border-radius:4px;box-shadow:5px 5px 0 var(--a);margin-bottom:18px}
+[data-style=brutal] button,[data-style=brutal] input,[data-style=brutal] select,[data-style=brutal] textarea{border-radius:2px;border:2px solid var(--txt);box-shadow:none}
+[data-style=brutal] button:not(.sw){text-transform:uppercase;letter-spacing:.3px}[data-style=brutal] .cal button{border-width:1px}
+[data-style=brutal] button:not(.sw):active{transform:translate(2px,2px)}
+[data-style=brutal] button.main,[data-style=brutal] .chip.on,[data-style=brutal] .cal button.done{background:var(--a);color:var(--onA)}
+[data-style=brutal] h1,[data-style=brutal] h2{text-transform:uppercase;font-weight:900}
+[data-style=brutal] .ico{border-radius:0;box-shadow:none;background:var(--a)}
+[data-style=brutal] .bar{border-radius:0;box-shadow:none;border:1.5px solid var(--txt)}[data-style=brutal] .bar i{border-radius:0;box-shadow:none;background:var(--a)}
+[data-style=brutal] nav{border-radius:4px;border:2px solid var(--txt);box-shadow:5px 5px 0 var(--a);background:var(--card2);backdrop-filter:none;-webkit-backdrop-filter:none}
+[data-style=brutal] nav button{border:0;text-transform:none;letter-spacing:0}[data-style=brutal] #pill{border-radius:2px;box-shadow:none;background:var(--a)}
+/* Мягкий: неоморфизм, блоки «выдавлены» из фона */
+[data-style=soft]{--nl:#ffffff0d;--nd:#000000a6}[data-style=soft][data-theme=light]{--nl:#ffffff;--nd:#b4bdd4}[data-style=soft][data-theme=dark]{--bg:#141417;--bg2:#141417}
+[data-style=soft] .card,[data-style=soft] nav{background:var(--bg);border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:-6px -6px 14px var(--nl),8px 8px 18px var(--nd)}
+[data-style=soft] .card{border-radius:30px;margin-bottom:20px}[data-style=soft] .fold{border-radius:24px}
+[data-style=soft] button:not(.main):not(.on):not(.sw):not(.done){background:var(--bg);box-shadow:-3px -3px 7px var(--nl),4px 4px 9px var(--nd)}
+[data-style=soft] nav button{background:none!important;box-shadow:none!important}
+[data-style=soft] button:not(.sw):active{box-shadow:inset 3px 3px 7px var(--nd),inset -3px -3px 7px var(--nl)}
+[data-style=soft] input,[data-style=soft] select,[data-style=soft] textarea,[data-style=soft] .bar,[data-style=soft] .ring div{background:var(--bg);border-color:transparent;box-shadow:inset 3px 3px 7px var(--nd),inset -3px -3px 7px var(--nl)}
+[data-style=soft] .ico{border-radius:50%}
+/* выбор стиля и гид */
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.styles button{display:flex;align-items:center;gap:10px;padding:10px;text-align:left;text-transform:none}
+.styles button.picked{outline:2px solid var(--a);outline-offset:2px}
+.prev{width:28px;height:28px;flex:0 0 auto;background:var(--fill)}
+.p-volume{border-radius:9px;box-shadow:inset 0 1px 0 #fff9,0 4px 8px -2px #000a}.p-minimal{border-radius:50%}
+.p-neon{background:none;border:2px solid var(--a);border-radius:8px;box-shadow:0 0 10px var(--a)}
+.p-brutal{border:2px solid var(--txt);box-shadow:3px 3px 0 var(--txt)}.p-soft{background:var(--card2);border-radius:10px;box-shadow:-2px -2px 5px #fff3,3px 3px 6px #000a}
+#guide{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:flex-end;justify-content:center;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
+#guide[hidden]{display:none}
+#guide .box{width:100%;max-width:520px;background:var(--card1);border:.5px solid var(--hi);border-radius:26px;padding:18px;box-shadow:0 20px 50px #0009;animation:up .4s cubic-bezier(.2,.8,.2,1)}
+#guide h2{font-size:20px}#guide p{margin:0 0 14px}
+.dots{display:flex;gap:6px;margin-bottom:12px}.dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .3s}.dots i.on{width:22px;background:var(--fill)}
+body.guiding{overflow:hidden}body.guiding nav{z-index:21;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -69,11 +124,12 @@ svg.chart{width:100%;height:auto;overflow:visible}
 <div id="toast" role="status"></div>
 <main id="app"></main>
 <nav id="nav"></nav>
+<div id="guide" role="dialog" aria-modal="true" hidden></div>
 <script>
 "use strict";
 const KEY="forma-v1";
 const def={profile:{w:"",h:"",bf:"",act:1.45,goal:"keep",water:"",steps:10000,burn:500,days:[1,4]},theme:"classic",url:"",secret:"",
- program:{},titles:{},food:[],water:{},activity:{},supps:[],accent:-1,fill:"grad",mySupps:["Креатин","Предтрен"],sets:[],custom:[],goals:{}};
+ program:{},titles:{},ai:{type:"giga",url:"",key:"",model:""},food:[],water:{},activity:{},supps:[],accent:-1,fill:"grad",style:"volume",guided:false,mySupps:["Креатин","Предтрен"],sets:[],custom:[],goals:{}};
 let S=def;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S={...def,...s,profile:{...def.profile,...s.profile}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Браузер не дал сохранить данные")}syncSoon()};
@@ -105,7 +161,7 @@ const COLORS=[["Лайм","#b7f34b","#3ee0a1"],["Зелёный","#34d158","#a8e
 ["Оранжевый","#ff8a1f","#ff3d68"],["Янтарный","#ffb300","#ff6a00"],["Жёлтый","#ffd60a","#9be15d"],["Золото","#e6c06a","#b8863b"],["Графит","#aeb4c2","#6b7280"]];
 /* чёрный или белый текст поверх цвета */
 const onColor=(...c)=>{const l=c.reduce((a,h)=>{const n=parseInt(h.slice(1),16);return a+.299*(n>>16)+.587*(n>>8&255)+.114*(n&255)},0)/c.length;return l>140?"#0d1014":"#fff"};
-function paint(){const el=document.documentElement,st=el.style;el.dataset.theme=S.theme;["--a","--a2","--onA"].forEach(k=>st.removeProperty(k));
+function paint(){const el=document.documentElement,st=el.style;el.dataset.theme=S.theme;el.dataset.style=S.style;["--a","--a2","--onA"].forEach(k=>st.removeProperty(k));
  const c=COLORS[S.accent];if(c){st.setProperty("--a",c[1]);st.setProperty("--a2",c[2]);st.setProperty("--onA",S.fill==="grad"?onColor(c[1],c[2]):onColor(c[1]))}
  st.setProperty("--fill",S.fill==="grad"?"linear-gradient(135deg,var(--a),var(--a2))":"var(--a)");
  $('meta[name=theme-color]').content=getComputedStyle(el).getPropertyValue("--bg").trim()}
@@ -116,6 +172,14 @@ const TABS=[["today","Сегодня","M3 11l9-8 9 8M5 9.5V20a1 1 0 0 0 1 1h4v-6
 ["power","Силовые","M2 10v4M5 7v10M19 7v10M22 10v4M5 12h14"],
 ["setup","Настройки","M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM9 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"]];
 
+const AI_PRESETS=[["giga","GigaChat (по умолчанию)","","",""],
+["openai","OpenAI (ChatGPT)","https://api.openai.com/v1/chat/completions","gpt-4o-mini","openai"],
+["openai","DeepSeek","https://api.deepseek.com/chat/completions","deepseek-chat","openai"],
+["openai","OpenRouter (много моделей)","https://openrouter.ai/api/v1/chat/completions","google/gemini-2.0-flash-001","openai"],
+["openai","Groq","https://api.groq.com/openai/v1/chat/completions","meta-llama/llama-4-scout-17b-16e-instruct","openai"],
+["claude","Claude (Anthropic)","","claude-sonnet-4-5","claude"],
+["gemini","Gemini (Google)","","gemini-2.0-flash","gemini"],
+["openai","Другой OpenAI-совместимый","","",""]];
 /* ---------- утилиты ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -153,7 +217,7 @@ function trend(h){h=h.filter(x=>x.t>h[h.length-1].t-70);if(h.length<3||h[h.lengt
 /* ---------- нейросеть ---------- */
 async function ai(payload){
  if(!S.url||!S.secret)throw new Error("Укажите адрес функции и код доступа в настройках");
- const res=await fetch(S.url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...payload,secret:S.secret})});
+ const res=await fetch(S.url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...payload,secret:S.secret,ai:S.ai.type==="giga"?undefined:S.ai})});
  const j=await res.json().catch(()=>({error:"Сервер ответил "+res.status}));
  if(!res.ok||j.error||j.errorMessage)throw new Error(j.error||j.errorMessage||"Сервер ответил "+res.status);return j}
 const shrink=file=>new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);
@@ -286,13 +350,28 @@ setup(){const p=S.profile,n=norm(),f=(id,l,v)=>`<div><label>${l}</label><input d
   ${n?`<p>Сухая масса: <b>${r1(n.lbm)} кг</b>${num(p.h)?` · ИМТ ${r1(num(p.w)/(num(p.h)/100)**2)}`:""}<br>Базовый обмен: ${Math.round(n.bmr)} ккал, расход за день: ${Math.round(n.tdee)} ккал<br>Норма: <b>${Math.round(n.kcal)} ккал</b> · Б ${Math.round(n.p)} · Ж ${Math.round(n.f)} · У ${Math.round(n.c)}</p>`:""}
   <div class="row">${f("water","Вода, мл",p.water||waterGoal())}${f("steps","Шаги",p.steps)}${f("burn","Сжечь, ккал",p.burn)}</div>
   <label>Дни тренировок</label><div class="row">${[1,2,3,4,5,6,0].map(d=>`<button class="chip ${p.days.includes(d)?"on":""}" style="padding:9px 0" data-do="wd" data-v="${d}">${["Вс","Пн","Вт","Ср","Чт","Пт","Сб"][d]}</button>`).join("")}</div>`)}
- ${fold("look","Оформление","M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2s0-2.500 1.500-2.500h3a3 3 0 0 0 3-3C21 7.500 17 3 12 3zM7.500 11h.01M10 7.500h.01M15 7.500h.01",`<label>Тема</label><div class="row">${[["classic","Классика"],["light","Светлая"],["dark","Тёмная"]].map(([v,t])=>`<button class="chip ${S.theme===v?"on":""}" data-do="theme" data-v="${v}">${t}</button>`).join("")}</div>
+ ${fold("look","Оформление","M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2s0-2.500 1.500-2.500h3a3 3 0 0 0 3-3C21 7.500 17 3 12 3zM7.500 11h.01M10 7.500h.01M15 7.500h.01",`<label>Стиль</label><div class="styles">${[["volume","Объём"],["minimal","Минимал"],["neon","Неон"],["brutal","Брутал"],["soft","Мягкий"]].map(([v,t])=>`<button class="${S.style===v?"picked":""}" data-do="style" data-v="${v}" aria-pressed="${S.style===v}"><span class="prev p-${v}"></span>${t}</button>`).join("")}</div>
+  <label style="margin-top:14px">Тема</label><div class="row">${[["classic","Классика"],["light","Светлая"],["dark","Тёмная"]].map(([v,t])=>`<button class="chip ${S.theme===v?"on":""}" data-do="theme" data-v="${v}">${t}</button>`).join("")}</div>
   <label style="margin-top:14px">Акцентный цвет</label><div class="row">${[["grad","Градиент"],["solid","Заливка"]].map(([v,t])=>`<button class="chip ${S.fill===v?"on":""}" data-do="fill" data-v="${v}">${t}</button>`).join("")}</div>
   <div class="colors">${COLORS.map(([n,c1,c2],i)=>`<button class="sw ${S.accent===i?"on":""}" style="background:${S.fill==="grad"?`linear-gradient(145deg,${c1},${c2})`:c1}" data-do="accent" data-v="${i}" aria-label="${n}" title="${n}"></button>`).join("")}</div>
   <div class="row"><button class="chip ${S.accent<0?"on":""}" data-do="accent" data-v="-1">Как в теме</button></div>`)}
  ${fold("supps","Мои добавки","M10.500 20.500a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.500 8.500l7 7",`<p class="mut">Отмеченные появляются быстрыми кнопками.</p><div class="row">${Object.keys(SUP).map(s=>`<button class="fit chip ${S.mySupps.includes(s)?"on":""}" data-do="my" data-v="${s}">${s}</button>`).join("")}</div>`)}
  ${fold("ai","Нейросеть","M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16v5M16.500 18.500h5",`<label>Адрес функции</label><input data-s="url" type="url" autocapitalize="off" placeholder="https://functions.yandexcloud.net/…" value="${esc(S.url)}">
-  <label>Код доступа (APP_SECRET)</label><input data-s="secret" type="password" value="${esc(S.secret)}"><div class="row" style="margin-top:10px"><button data-do="ping">Проверить связь</button></div>`)}
+  <label>Код доступа (APP_SECRET)</label><input data-s="secret" type="password" value="${esc(S.secret)}">
+  <label>Какой ИИ использовать</label><select id="aipre">${AI_PRESETS.map((x,i)=>`<option value="${i}" ${(S.ai.preset??0)==i?"selected":""}>${x[1]}</option>`).join("")}</select>
+  ${S.ai.type!=="giga"?`<label>Адрес API ${S.ai.type==="openai"?"(полный, до /chat/completions)":"(можно оставить пустым)"}</label><input data-a="url" type="url" autocapitalize="off" value="${esc(S.ai.url)}">
+  <label>Модель (с поддержкой фото, если нужен анализ еды)</label><input data-a="model" autocapitalize="off" value="${esc(S.ai.model)}">
+  <label>API-ключ</label><input data-a="key" type="password" autocapitalize="off" value="${esc(S.ai.key)}">
+  <p class="mut">Ключ хранится только на этом устройстве и уходит в вашу функцию по защищённому соединению. Не вставляйте его в чужие чаты.</p>`:""}
+  <div class="row" style="margin-top:10px"><button data-do="ping">Проверить связь</button></div>`)}
+ ${fold("aihelp","Как подключить нейросеть","M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400M12 17.500h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",`<p class="mut">Нейросеть нужна для анализа еды и разбора тренировок. Остальное работает без неё.</p>
+  <ol class="how"><li><b>Функция.</b> Создайте функцию в Yandex Cloud по инструкции из файла «Инструкция.md», загрузите <code>forma-function.zip</code> и включите «Публичная функция».</li>
+  <li><b>Адрес и код.</b> Вставьте адрес функции и придуманный вами <code>APP_SECRET</code> выше. Тот же код должен быть в переменных функции.</li>
+  <li><b>Выберите ИИ.</b> GigaChat работает сразу, если в переменной функции <code>GIGACHAT_KEY</code> лежит ваш ключ. Другой ИИ выберите в списке и вставьте его адрес, модель и ключ.</li>
+  <li><b>Проверьте.</b> Нажмите «Проверить связь». Если ответ «Нейросеть отвечает», откройте «Еда» и пришлите фото блюда.</li></ol>
+  <p><b>Где взять ключ</b></p><ul class="how"><li>OpenAI: platform.openai.com → API keys</li><li>DeepSeek: platform.deepseek.com → API keys</li><li>OpenRouter: openrouter.ai → Keys</li><li>Groq: console.groq.com → API Keys</li><li>Claude: console.anthropic.com → API Keys</li><li>Gemini: aistudio.google.com → Get API key</li></ul>
+  <p class="mut">Модель должна понимать картинки, иначе фото еды не распознаётся, а текстовое описание работает. Доступ к некоторым сервисам из России может быть ограничен: функция в Яндексе обращается к ним со своего сервера, поэтому проверьте условия сервиса.</p>`)}
+ <button style="width:100%;margin-bottom:10px" data-do="guide">Показать гид по сайту</button>
  ${fold("backup","Резервная копия","M12 4v11M7 10l5 5 5-5M4 20h16",`<p class="mut">Данные лежат только на этом устройстве. Сохраняйте копию хотя бы раз в неделю.</p>
   <div class="row"><button data-do="export">Скачать</button></div><label>Восстановить из файла</label><input type="file" id="import" accept=".json">`)}`}
 };
@@ -321,6 +400,22 @@ function addSupp(n,dose){const [q,u,caf]=SUP[n]||[1,"порц.",0],amount=num(do
 function applyHealth(text){const get=k=>{const m=String(text).match(new RegExp(k+"\\s*=\\s*([\\d\\s.,]+)","i"));return m?Math.round(num(m[1])):null};
  const s=get("steps"),b=get("kcal");if(s===null&&b===null)return false;const a=S.activity[today()]||{};
  S.activity[today()]={steps:s??a.steps,burn:b??a.burn};S.actTs=Date.now();save();render();return true}
+
+/* ---------- гид по сайту ---------- */
+const GUIDE=[["today","Добро пожаловать","«Форма» помогает следить за питанием и тренировками. Покажу всё за минуту."],
+["today","Сегодня","Калории и БЖУ, шаги, вода и добавки за день. Воду и креатин можно отметить одним нажатием."],
+["food","Еда","Сфотографируйте блюдо или опишите текстом, и нейросеть оценит КБЖУ. Проверьте граммы перед добавлением."],
+["train","Зал","Календарь, запись подходов, своя программа по дням недели и прогноз прогресса."],
+["power","Силовые","Введите вес и повторы, чтобы узнать расчётный разовый максимум и рабочие веса."],
+["setup","Настройки","Начните с блока «Тело и цель»: без веса и процента жира нормы не считаются. В «Оформлении» меняются стиль, тема и цвет."]];
+let step=0;
+function showGuide(){const [t,title,text]=GUIDE[step],g=$("#guide"),last=step===GUIDE.length-1;
+ if(tab!==t){tab=t;opened.clear();scrollTo(0,0);render(true)}
+ document.body.classList.add("guiding");g.hidden=false;
+ g.innerHTML=`<div class="box"><div class="dots">${GUIDE.map((_,i)=>`<i class="${i===step?"on":""}"></i>`).join("")}</div><h2>${title}</h2><p>${text}</p>
+  <div class="row">${last?"":`<button data-do="gskip">Пропустить</button>`}${step?`<button data-do="gback">Назад</button>`:""}<button class="main" data-do="gnext">${last?"Начать":"Далее"}</button></div></div>`}
+function endGuide(){$("#guide").hidden=true;document.body.classList.remove("guiding");S.guided=true;save();
+ if(tab!=="today"){tab="today";scrollTo(0,0);render(true)}}
 
 const act={
  tab(v){if(v===tab)return;tab=v;opened.clear();scrollTo(0,0);render(true)},
@@ -363,13 +458,20 @@ const act={
  calc(){calc={ex:$("#cex").value,w:$("#cw").value,r:$("#cr").value};const r=num(calc.r);if(!r||r>20)toast("Повторы: от 1 до 20");render()},
  wd(v){const d=Number(v),a=S.profile.days;S.profile.days=a.includes(d)?a.filter(x=>x!==d):[...a,d];save();render()},
  theme(v){S.theme=v;save();render()},
+ style(v){S.style=v;save();render()},
+ guide(){step=0;showGuide()},
+ gnext(){if(step>=GUIDE.length-1)return endGuide();step++;showGuide()},
+ gback(){if(step){step--;showGuide()}},
+ gskip(){endGuide()},
  my(v){S.mySupps=S.mySupps.includes(v)?S.mySupps.filter(x=>x!==v):[...S.mySupps,v];save();render()},
  async ping(){toast("Проверяю…");try{await ai({mode:"ping"});toast("Нейросеть отвечает")}catch(e){toast(e.message)}},
- export(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,secret:""})],{type:"application/json"}));a.download="forma-"+today()+".json";a.click()}
+ export(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,secret:"",ai:{...S.ai,key:""}})],{type:"application/json"}));a.download="forma-"+today()+".json";a.click()}
 };
 document.addEventListener("click",e=>{const el=e.target.closest("[data-do]");if(el)act[el.dataset.do](el.dataset.v,el)});
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
  if(d.p){S.profile[d.p]=d.p==="act"?Number(t.value):t.value.trim();save();render()}
+ else if(d.a){S.ai[d.a]=t.value.trim();save()}
+ else if(t.id==="aipre"){const x=AI_PRESETS[t.value];S.ai={preset:Number(t.value),type:x[0],url:x[2],model:x[3],key:x[0]===S.ai.type?S.ai.key:""};save();render()}
  else if(d.s){S[d.s]=t.value.trim();save();pull()}
  else if(d.g!==undefined){const x=draft[d.g],g=num(t.value);if(g){const k=g/x.grams;Object.assign(x,{grams:g,kcal:x.kcal*k,p:x.p*k,f:x.f*k,c:x.c*k})}render()}
  else if(t.id==="ptitle"){S.titles[progDay]=t.value.trim();save();render()}
@@ -377,7 +479,7 @@ document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
  else if(t.id==="goal"){S.goals[prog]=t.value;save();render()}
  else if(t.id==="cex"){calc={ex:t.value,w:"",r:""};render()}
  else if(t.id==="import"&&t.files[0]){t.files[0].text().then(s=>{const j=JSON.parse(s);if(!Array.isArray(j.food)||!Array.isArray(j.sets))throw 0;
-   if(!confirm("Заменить все текущие данные копией?"))return;S={...def,...j,secret:S.secret};save();render();toast("Восстановлено")}).catch(()=>toast("Это не файл копии"))}});
+   if(!confirm("Заменить все текущие данные копией?"))return;S={...def,...j,secret:S.secret,ai:{...(j.ai||def.ai),key:S.ai.key}};save();render();toast("Восстановлено")}).catch(()=>toast("Это не файл копии"))}});
 
 /* фон: три слоя значков, каждый движется со своей скоростью */
 (function(){const I=['M2 9v6M5 6v12M19 6v12M22 9v6M5 12h14','M12 3s7 8 7 12a7 7 0 1 1-14 0c0-4 7-12 7-12z','M12 2c1 5 7 7 7 13a7 7 0 0 1-14 0c0-3 2-5 3-6 0 2 1 3 2 3 1-3 0-7 2-10z','M12 20S3 14 3 8a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 6-9 12-9 12z','M13 2 4 14h7l-1 8 9-12h-7z'];
@@ -388,6 +490,7 @@ document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
  let wait=false;const move=()=>{wait=false;const h=innerHeight*1.1;layers.forEach(([el,k])=>el.style.transform=`translate3d(0,${-Math.min(h,Math.max(0,scrollY*k))}px,0)`)};
  addEventListener("scroll",()=>{if(!wait){wait=true;requestAnimationFrame(move)}},{passive:true})})();
 render(true);
+if(!S.guided)showGuide();
 pull().then(syncSoon);
 const fromHash=()=>{if(location.hash&&applyHealth(decodeURIComponent(location.hash.slice(1))))clearHash()};
 function clearHash(){history.replaceState(null,"",location.pathname)}
